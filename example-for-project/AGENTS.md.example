@@ -1,5 +1,0 @@
-# Agents
-
-При правке `.os`, `packagedef`, тестов, Autumn, autumn-cli и Winow применяй навыки `onescript`, `onescript-tests`, `autumn`, `autumn-cli`, `winow`.
-
-Навыки и правила лежат в каталоге выбранного агента: `.cursor`, `.github` или `.claude`.

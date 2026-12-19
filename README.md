@@ -1,47 +1,30 @@
-# Skills for OneScript
+# Навыки OneScript
 
-Навыки и правила для [OneScript](https://oscript.io/learn/) и фреймворков [Autumn](https://autumn-library.github.io/). Навыки учат агента собирать пакет. Правила задают стиль и грабли платформы в проекте, куда их скопировали.
+Навыки помогают создавать пакеты [OneScript](https://oscript.io/learn/), писать тесты и разрабатывать консольные приложения и HTTP-сервисы.
 
-## Навыки
+## Установка
 
-| Skill | Когда |
-| --- | --- |
-| **onescript** | Пакет: `packagedef`, `src/Модули`, `src/Классы`, `internal`, opm, `#Использовать`. |
-| **onescript-tests** | Тесты OneUnit (`&Тест`, фикстуры, `opm run test`). Если в манифесте `1testrunner`, навык его не подменяет. |
-| **autumn** | DI, желуди, `&Деталька`, `&Рогатка`. Основной текст — Autumn 5. |
-| **autumn-cli** | Команды, аргументы, опции. Пакет 1.3.0 работает на Autumn 5. |
-| **winow** | HTTP-контроллеры, маршруты, каталог `app`. С 0.14 нужен Autumn 5. |
+Запустите команду в корне проекта. Выберите нужные навыки и агентов.
 
-Подробные грабли платформы лежат в `skills/onescript/pitfalls.md`.
+```sh
+npx skills add yellow-hammer/skills-onescript
+```
 
-## Правила
+Для [Skills CLI](https://github.com/vercel-labs/skills) нужны Git и Node.js 22.20 или новее. Cursor и Codex используют одну папку `.agents/skills/`. При выборе Claude Code утилита по умолчанию создаёт в `.claude/skills/` символические ссылки на оригиналы.
 
-Каталог `rules/` ставится вместе с навыками в папки выбранного агента:
+## Что входит в набор
 
-| Агент | Навыки | Правила |
+Skills CLI устанавливает только навыки. В [правилах](rules/) собраны короткие проверки для отдельных файлов.
+
+| Навык | Для каких задач | Правила |
 | --- | --- | --- |
-| Cursor | `.cursor/skills/` | `.cursor/rules/*.mdc` |
-| GitHub Copilot | `.github/skills/` | `.github/instructions/*.instructions.md` |
-| Claude Code | `.claude/skills/` | `.claude/rules/*.md` |
+| [onescript](skills/onescript/SKILL.md) | Структура пакета, `packagedef`, opm и `#Использовать` | [Оформление кода](rules/os-code-style.mdc), [Совместимость](rules/os-pitfalls.mdc), [Манифест](rules/os-package.mdc) |
+| [onescript-tests](skills/onescript-tests/SKILL.md) | Тесты OneUnit и поддержка существующих наборов на 1testrunner | [Тестовые модули](rules/os-tests.mdc) |
+| [autumn](skills/autumn/SKILL.md) | Компоненты и внедрение зависимостей в [Autumn](https://autumn-library.github.io/) | — |
+| [autumn-cli](skills/autumn-cli/SKILL.md) | Консольные команды, подкоманды и аргументы | — |
+| [winow](skills/winow/SKILL.md) | HTTP-маршруты и контроллеры Winow | — |
 
-| Файл | К чему применяется |
-| --- | --- |
-| `os-code-style` | `**/*.os` |
-| `os-package` | `packagedef` |
-| `os-tests` | `tests/**/*.os` |
-| `os-pitfalls` | `**/*.os` |
-
-## Как подключить
-
-1. Скопируй нужные папки из `skills/` в папку навыков выбранного агента.
-2. Правила положи в его каталог правил.
-
-Пример `AGENTS.md` и текста правила: [example-for-project](example-for-project/).
-
-## Опора
-
-- [OneScript](https://oscript.io/learn/)
-- [Autumn](https://autumn-library.github.io/)
+[Особенности платформы и типичные ошибки](skills/onescript/pitfalls.md)
 
 ## Лицензия
 

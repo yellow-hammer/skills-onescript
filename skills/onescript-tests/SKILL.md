@@ -1,13 +1,13 @@
 ---
 name: onescript-tests
-description: "Пишет, исправляет и запускает тесты OneScript в tests/**/*.os. Применяй для OneUnit, 1testrunner и совместного прогона с 1bdd, при ошибках opm run test, работе с &Тест, Ожидаем.Что, asserts и фикстурами."
+description: "Пишет, исправляет и запускает тесты OneScript в tests/, Tests/ и других каталогах проекта. Применяй для OneUnit, 1testrunner и совместного прогона с 1bdd, при ошибках opm run test, работе с &Тест, Ожидаем.Что, asserts и фикстурами."
 ---
 
 # Тесты OneScript
 
 ## Как воспроизвести прогон проекта
 
-1. Проследи каждое задание CI до команды запуска. Сверь версии OneScript и раннеров, каталоги, фильтры и подготовку окружения. Например, в [матрице semver](https://github.com/oscript-library/semver/blob/2819a4534a4db0e1b65591a3dfe85cdeeb7429fb/.github/workflows/testing.yml#L12-L21) есть и 1testrunner, и OneUnit. В `packagedef` указан только первый.
+1. Проследи каждое задание CI до команды запуска. Если CI нет, проверь задачу пакета. Сверь версии OneScript и раннеров, фильтры и подготовку окружения. В [матрице semver](https://github.com/oscript-library/semver/blob/2819a4534a4db0e1b65591a3dfe85cdeeb7429fb/.github/workflows/testing.yml#L12-L21) есть и 1testrunner, и OneUnit. В `packagedef` указан только первый.
 2. Выполни `opm install --dev -l` из каталога пакета. Если CI [отдельно устанавливает OneUnit](https://github.com/autumn-library/workflows/blob/0e6bf90d61fa264d7f385f38bce9c94c05321780/.github/workflows/test.yml#L183-L191), повтори этот шаг с версией проекта. Для примера semver установи OneUnit командой `opm install -l oneunit@0.5.2` и проверь `lib.additional=oscript_modules` в `oscript.cfg`. Без этого пути возможна ошибка «Библиотека не найдена» при загрузке тестов.
 3. Если проект запускает задачу `test.os`, прочитай её в `tasks/` или в каталоге из `.Задачи(...)`. Например, [задача autumn-cli](https://github.com/autumn-library/autumn-cli/blob/f882023162f31355db58c8883fbf3457e4c97ae7/tasks/test.os#L4-L17) очищает `out` и записывает отчёт в формате Generic Execution. Если предыдущие отчёты нужны для сравнения, перенеси их до запуска.
 4. Воспроизведи ошибку на конкретных входных данных. Проверь, что регрессионный тест падает до исправления и проходит после него.
@@ -18,7 +18,7 @@ description: "Пишет, исправляет и запускает тесты 
 
 В [тестах semver](https://github.com/oscript-library/semver/blob/2819a4534a4db0e1b65591a3dfe85cdeeb7429fb/tests/preReleasesTests.os#L1-L52) `#Использовать ".."` вызывает [загрузчик пакета](https://github.com/oscript-library/semver/blob/2819a4534a4db0e1b65591a3dfe85cdeeb7429fb/package-loader.os#L6-L10), который подключает `src/core`. Путь `../src` подходит для структуры, где `Классы` и `Модули` лежат прямо в `src`.
 
-Запускай команды из корня пакета. Для 1testrunner возьми точное имя из регистрации. В версии 1.9.2 при неизвестном имени могут выполниться все тесты файла. В этом примере должен пройти один тест.
+Запускай команды из корня пакета. Сохрани регистр имён каталогов из проекта. На Linux `Tests/` и `tests/` различаются. Для 1testrunner возьми точное имя из регистрации. В версии 1.9.2 при неизвестном имени могут выполниться все тесты файла. В этом примере должен пройти один тест.
 
 ```sh
 oscript_modules/bin/1testrunner -run tests/preReleasesTests.os ПроверитьЧтоДефисыВходятВСоставФрагмента
@@ -50,7 +50,7 @@ oscript_modules/bin/oneunit execute -f tests/preReleasesTests.os -m Релизн
 
 - `opm test` и `opm run test` запускают задачу `test.os`. Если в CI указан `oscript tasks/test.os`, воспроизведи этот вызов. В [задаче cli](https://github.com/oscript-library/cli/blob/a58ba970c1625fd39a90fe8af6f9e4154ee734d2/tasks/test.os#L5-L55) `Новый Тестер` запускает модульные тесты через 1testrunner, а `ИсполнительБДД` запускает сценарии 1bdd из `features/`. Проверь оба отчёта. В `tests-reports/tests.xml` найди модульные тесты. В `bdd-log.xml` от 1bdd 1.15.1 у каждого `testcase` атрибут `classname` содержит имя сценария из `.feature`, а `name` — текст шага. Сверь статус каждого шага.
 - Для OneUnit команда `oscript_modules/bin/oneunit execute -d ./tests --junit out/junit.xml` ищет тесты непосредственно в `tests/`. Повтори `-d` для каждого нужного каталога. Добавляй `-r` (`--recursive`) только для совместного прогона всего дерева. В [Winow](https://github.com/autumn-library/winow/blob/b9df68b72d42a77b649d205e7910d91896fd31de/.github/workflows/testing.yml#L14-L27) сквозные тесты из `tests/e2e` идут отдельно и требуют Docker.
-- Сверь число выполненных тестов с ожидаемым для каждого раннера. Если в консоли OneUnit пропала статистика, проверь уровень `logos.logger.rootLogger` в `autumn-properties.json`. При `WARN` итоги доступны в JUnit.
+- Сверь число выполненных тестов с ожидаемым для каждого раннера. Если в консоли OneUnit пропала статистика, проверь уровень `logos.logger.rootLogger` в `autumn-properties.json`. Уровень `WARN` скрывает статистику в консоли. В OneUnit 0.5.2 число выполненных тестов при этом доступно в отчёте JUnit.
 
 На Windows используй `oscript_modules\bin\oneunit.bat`. При `PathTooLongException` проверь запуск из короткого пути. Из корня пакета подключи свободную букву командой `subst X: .`, запусти тесты с диска `X:`, вернись в исходный каталог и отключи диск через `subst X: /d`.
 
